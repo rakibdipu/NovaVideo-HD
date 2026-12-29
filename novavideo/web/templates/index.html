@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaVideo Studio HD — Autonomous AI Video Generator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            accent: '#06b6d4',
+                            glow: '#ec4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.15), transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12), transparent 45%),
+                        #0a0b10;
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(18, 20, 29, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+        }
+    </style>
+</head>
+<body class="text-slate-200 antialiased p-4 md:p-8">
+
+    <!-- Top Navigation -->
+    <header class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center mb-8 gap-4 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 via-brand-accent to-brand-glow flex items-center justify-center shadow-lg shadow-brand-500/30">
+                <i class="fa-solid fa-wand-magic-sparkles text-xl text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black tracking-tight flex items-center gap-2">
+                    <span class="gradient-text">NovaVideo Studio HD</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-accent border border-brand-accent/30 font-semibold uppercase tracking-wider">v1.0 Ultra</span>
+                </h1>
+                <p class="text-xs text-slate-400">Autonomous 1080p / 4K AI Video Creator • Zero-Cost Local Studio</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="switchTab('creator')" id="tab-btn-creator" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-brand-600 text-white shadow-md">
+                <i class="fa-solid fa-clapperboard mr-1.5"></i> Video Studio
+            </button>
+            <button onclick="switchTab('catalog')" id="tab-btn-catalog" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-white/5 text-slate-400 hover:bg-white/10">
+                <i class="fa-solid fa-cubes mr-1.5"></i> GitHub AI Tools Index
+            </button>
+            <button onclick="switchTab('gallery')" id="tab-btn-gallery" class="px-4 py-2 rounded-xl text-sm font-semibold transition bg-white/5 text-slate-400 hover:bg-white/10">
+                <i class="fa-solid fa-photo-film mr-1.5"></i> Library (<span id="video-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto">
+        
+        <!-- Tab 1: Video Creator Studio -->
+        <div id="tab-creator" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Config Panel -->
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 md:p-8 space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-sliders text-brand-accent"></i> Create New HD Video
+                    </h2>
+                    <p class="text-xs text-slate-400">Enter a topic, select your style, or paste a custom script to generate a viral HD video.</p>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="space-y-2">
+                    <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Quick Presets (এক ক্লিকে প্রিসেট):</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setPreset('space_bn')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition flex items-center gap-1.5">
+                            🌌 45s বাংলা মহাকাশ রিল (Cinematic)
+                        </button>
+                        <button type="button" onclick="setPreset('tech_bn')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-brand-500/30 text-brand-accent transition flex items-center gap-1.5">
+                            🤖 2-3 মিনিট বাংলা এআই ডকুমেন্টারি (Cyberpunk Long)
+                        </button>
+                        <button type="button" onclick="setPreset('anime_reel')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-pink-500/30 text-pink-300 transition flex items-center gap-1.5">
+                            🌸 45s Anime Aesthetic (Anime Style)
+                        </button>
+                        <button type="button" onclick="setPreset('history_long')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-amber-500/30 text-amber-300 transition flex items-center gap-1.5">
+                            📜 2-3 মিনিট রোমান ইতিহাস (Docu Long)
+                        </button>
+                        <button type="button" onclick="setPreset('space_en')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition flex items-center gap-1.5">
+                            🚀 45s Cosmic Monster (EN)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topic Input -->
+                <div class="space-y-2">
+                    <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex justify-between">
+                        <span>Video Topic / Prompt:</span>
+                        <span class="text-xs text-brand-accent lowercase cursor-pointer" onclick="toggleCustomScript()">
+                            <i class="fa-solid fa-pen-nib mr-1"></i> <span id="script-toggle-text">Write Custom Script instead</span>
+                        </span>
+                    </label>
+                    <div id="topic-container">
+                        <div class="relative">
+                            <input type="text" id="input-topic" value="মহাবিশ্বের সবচেয়ে রহস্যময় কৃষ্ণগহ্বর" placeholder="e.g. ডিপ স্পেস ব্ল্যাকহোল অথবা ভবিষ্যৎ এআই প্রযুক্তি..." class="w-full px-4 py-3.5 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm">
+                            <div class="absolute right-3 top-3 text-slate-500">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Custom Script Area (Hidden by default) -->
+                    <div id="script-container" class="hidden">
+                        <textarea id="input-custom-script" rows="4" placeholder="আপনার নিজের স্ক্রিপ্ট এখানে লাইন বাই লাইন পেস্ট করুন..." class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Grid Controls: Duration, Visual Style, BGM Mood, Language, Voice, Aspect Ratio, Subtitle Style -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- Duration Mode -->
+                    <div class="space-y-1.5 md:col-span-2">
+                        <label class="text-xs font-semibold text-slate-300 flex justify-between">
+                            <span>Video Format & Duration (ভিডিও দৈর্ঘ্য):</span>
+                            <span class="text-xs text-brand-accent font-mono" id="duration-badge">30-60 sec • 7-8 Scenes</span>
+                        </label>
+                        <select id="select-duration" onchange="onDurationChange()" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-brand-500/40 text-sm text-white font-medium focus:outline-none focus:border-brand-500">
+                            <option value="reel" selected>📱 Reel / Short (30-60 sec) — Fast Paced Viral Format</option>
+                            <option value="long">🎬 Long-Form Video (2-3 min) — 18+ Scenes Deep Story Chapters</option>
+                            <option value="teaser">⚡ Quick Teaser (15-25 sec) — High Impact Mini Clip</option>
+                        </select>
+                    </div>
+
+                    <!-- Visual Style (10 Styles) -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-300">Visual Art Style (ভিজ্যুয়াল স্টাইল):</label>
+                        <select id="select-visual-style" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <option value="cinematic" selected>🎬 Cinematic 8K Realism</option>
+                            <option value="anime">🌸 Anime & Manga (Shinkai / Ghibli)</option>
+                            <option value="cyberpunk">⚡ Cyberpunk & Sci-Fi Neon</option>
+                            <option value="3d_render">🧸 3D Animation (Pixar / Unreal 5)</option>
+                            <option value="documentary">📜 National Geographic Documentary</option>
+                            <option value="vintage_retro">📻 Vintage & Retro 70s Film</option>
+                            <option value="comic_popart">💥 Comic Book & Graphic Novel</option>
+                            <option value="watercolor_art">🎨 Watercolor & Oil Painting</option>
+                            <option value="dark_fantasy_horror">🌑 Dark Fantasy & Gothic Mystery</option>
+                            <option value="minimalist_vector">📐 Clean Modern Minimalist</option>
+                        </select>
+                    </div>
+
+                    <!-- BGM Soundtrack Mood (6 Styles) -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-300">BGM Soundtrack Mood (ব্যাকগ্রাউন্ড মিউজিক):</label>
+                        <select id="select-bgm-style" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <option value="ambient_cinematic" selected>🌌 Ambient Cinematic Pad</option>
+                            <option value="synthwave_cyber">⚡ Cyber Synthwave Electro</option>
+                            <option value="lofi_chill">☕ Lofi Chill Beat</option>
+                            <option value="epic_heroic">🏆 Epic & Heroic Inspiration</option>
+                            <option value="suspense_mystery">🕵️ Suspense & Mystery Drone</option>
+                            <option value="serene_nature">🌿 Serene Acoustic Nature</option>
+                        </select>
+                    </div>
+
+                    <!-- Language -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-300">Language (ভাষা):</label>
+                        <select id="select-lang" onchange="onLanguageChange()" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <option value="bn" selected>🇧🇩 বাংলা (Bengali)</option>
+                            <option value="en">🇺🇸 English (US/UK)</option>
+                        </select>
+                    </div>
+
+                    <!-- Voice -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-300">Neural Voice (ভয়েস ওভার):</label>
+                        <select id="select-voice" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <!-- Populated dynamically via JS -->
+                        </select>
+                    </div>
+
+                    <!-- Aspect Ratio -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-300">Format & Resolution:</label>
+                        <select id="select-ratio" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <option value="9:16" selected>📱 9:16 Vertical (Shorts, Reels, TikTok - 1080x1920)</option>
+                            <option value="16:9">🖥️ 16:9 Cinema / YouTube (1920x1080 Full HD)</option>
+                            <option value="1:1">🟦 1:1 Square (Instagram Post - 1080x1080)</option>
+                        </select>
+                    </div>
+
+                    <!-- Subtitle Style (7 Styles) -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-300">Subtitle Style (ক্যাপশন টাইপোগ্রাফি):</label>
+                        <select id="select-sub-style" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                            <option value="hormozi_yellow" selected>✨ Alex Hormozi Viral Gold</option>
+                            <option value="cyberpunk_cyan">⚡ Cyberpunk Neon Cyan</option>
+                            <option value="clean_white">⚪ Clean Cinematic White</option>
+                            <option value="fire_coral">🔥 Fire Coral Red</option>
+                            <option value="neon_green">🍏 Matrix & Anime Neon Green</option>
+                            <option value="sunset_lavender">🔮 Sunset Violet / Lavender</option>
+                            <option value="boxed_contrast">⬛ High Contrast Boxed</option>
+                        </select>
+                    </div>
+
+                    <!-- Custom Images Folder (Optional) -->
+                    <div class="space-y-1.5 md:col-span-2">
+                        <label class="text-xs font-semibold text-slate-300 flex justify-between">
+                            <span>Use Custom Images Folder (ঐচ্ছিক নিজের ছবি):</span>
+                            <span class="text-xs text-slate-500">Leave blank for Auto AI + Web Stock</span>
+                        </label>
+                        <input type="text" id="input-custom-images" placeholder="e.g. /home/dipu/PROJECT/Github/NovaVideo-HD/assets/images" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500 placeholder-slate-600 font-mono text-xs">
+                    </div>
+
+                </div>
+
+                <!-- Toggles -->
+                <div class="pt-2 border-t border-white/10 flex flex-wrap gap-4 text-xs">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="chk-subs" checked class="w-4 h-4 rounded text-brand-500 bg-black/40 border-white/20 focus:ring-0">
+                        <span class="text-slate-300">Burn Animated Subtitles (ASS)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="chk-bgm" checked class="w-4 h-4 rounded text-brand-500 bg-black/40 border-white/20 focus:ring-0">
+                        <span class="text-slate-300">Dynamic BGM with Smart Ducking</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="chk-ai" checked class="w-4 h-4 rounded text-brand-500 bg-black/40 border-white/20 focus:ring-0">
+                        <span class="text-slate-300">Generate AI HD Cinematics (Flux)</span>
+                    </label>
+                </div>
+
+                <!-- Launch Button -->
+                <button type="button" id="btn-generate" onclick="generateVideo()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-600 via-indigo-600 to-brand-glow text-white font-bold text-base tracking-wide flex items-center justify-center gap-2 shadow-xl glow-btn transition transform active:scale-[0.98]">
+                    <i class="fa-solid fa-film"></i>
+                    <span>Generate High-Definition Video</span>
+                </button>
+
+            </div>
+
+            <!-- Right Studio Preview Panel -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                
+                <!-- Monitor Screen -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col items-center justify-center min-h-[460px] relative overflow-hidden">
+                    
+                    <!-- Idle State -->
+                    <div id="preview-idle" class="text-center py-12 space-y-3">
+                        <div class="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-slate-500 text-3xl">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-slate-300">Studio Monitor Ready</h3>
+                        <p class="text-xs text-slate-500 max-w-xs">Configure your parameters on the left and click Generate to see live rendering here.</p>
+                    </div>
+
+                    <!-- Progress / Rendering State -->
+                    <div id="preview-progress" class="hidden w-full text-center space-y-4 py-8">
+                        <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <path class="text-white/10" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path id="progress-circle" class="text-brand-accent transition-all duration-300 ease-out" stroke-dasharray="0, 100" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <span id="progress-percent" class="absolute text-xl font-bold text-white">0%</span>
+                        </div>
+                        <p id="progress-message" class="text-sm font-medium text-slate-300">Initializing render pipeline...</p>
+                        
+                        <div class="w-full bg-black/50 border border-white/10 rounded-xl p-3 text-left font-mono text-[11px] text-slate-400 h-28 overflow-y-auto" id="render-log">
+                            > Pipeline initialized.
+                        </div>
+                    </div>
+
+                    <!-- Completed Video Player -->
+                    <div id="preview-player-container" class="hidden w-full flex flex-col items-center gap-4">
+                        <div class="w-full rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black flex items-center justify-center max-h-[460px]">
+                            <video id="video-player" controls autoplay loop class="max-h-[460px] w-auto rounded-xl">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="w-full flex items-center justify-between gap-3">
+                            <span id="video-meta-badge" class="text-xs px-3 py-1 rounded-lg bg-brand-500/20 text-brand-accent border border-brand-accent/20 font-mono">1080x1920 • 30fps</span>
+                            <a id="btn-download" href="#" download class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-download"></i> Download Master MP4
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- System & Hardware Specs card -->
+                <div class="glass-panel rounded-2xl p-4 flex items-center justify-between text-xs text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Hardware Acceleration: <strong class="text-slate-200">12-Core Multi-Threaded FFmpeg</strong></span>
+                    </div>
+                    <span class="font-mono text-slate-500">libx264 / libass / 48kHz</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Tab 2: GitHub AI Video Ecosystem Master Catalog -->
+        <div id="tab-catalog" class="hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-white/10">
+                    <div>
+                        <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                            <i class="fa-brands fa-github text-white"></i> The Master Open-Source AI Video Ecosystem
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">Web-scraped, curated directory of the best free & open-source video generation models, pipelines, and tools available on GitHub.</p>
+                    </div>
+                </div>
+
+                <!-- Grid of Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Card 1: SOTA Generative Models -->
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-brand-accent text-sm font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-brain"></i> Foundation Video Models
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/Wan-Video/Wan2.1" target="_blank" class="font-bold text-white hover:text-brand-accent flex items-center justify-between">
+                                    <span>Alibaba Wan2.1</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">SOTA open video model (14B & 1.3B). Runs on consumer GPUs, exceptional motion & prompt adherence.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/Tencent-Hunyuan/HunyuanVideo-I2V" target="_blank" class="font-bold text-white hover:text-brand-accent flex items-center justify-between">
+                                    <span>Tencent HunyuanVideo</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">13B parameter cinematic open-weight model with continuous motion dynamics.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/zai-org/CogVideo" target="_blank" class="font-bold text-white hover:text-brand-accent flex items-center justify-between">
+                                    <span>THUDM CogVideoX-5B</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Diffusion Transformer model with 3D VAE and HuggingFace Diffusers support.</p>
+                            </li>
+                            <li>
+                                <a href="https://github.com/Lightricks/LTX-Video" target="_blank" class="font-bold text-white hover:text-brand-accent flex items-center justify-between">
+                                    <span>Lightricks LTX-Video</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">High-speed real-time video generation DiT with synchronized audio output.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2: End-to-End Automation & Shorts Factories -->
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-emerald-400 text-sm font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-robot"></i> Video Automation Factories
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" class="font-bold text-white hover:text-emerald-400 flex items-center justify-between">
+                                    <span>MoneyPrinterTurbo</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Automates TikTok/Shorts: LLM script, stock clips, voiceover, subtitles & BGM.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/RayVentura/ShortGPT" target="_blank" class="font-bold text-white hover:text-emerald-400 flex items-center justify-between">
+                                    <span>ShortGPT</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Experimental AI framework automating short-form content creation for social platforms.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/Huanshere/VideoLingo" target="_blank" class="font-bold text-white hover:text-emerald-400 flex items-center justify-between">
+                                    <span>VideoLingo</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Netflix-grade video translation, word-level segmentation, and GPT-SoVITS dubbing.</p>
+                            </li>
+                            <li>
+                                <a href="https://github.com/calesthio/OpenMontage" target="_blank" class="font-bold text-white hover:text-emerald-400 flex items-center justify-between">
+                                    <span>OpenMontage</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Agentic video production studio with 12+ production pipelines and 50+ tools.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3: Digital Humans & Lip Sync -->
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-pink-400 text-sm font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-user-astronaut"></i> Talking Avatars & Lip Sync
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/KlingAIResearch/LivePortrait" target="_blank" class="font-bold text-white hover:text-pink-400 flex items-center justify-between">
+                                    <span>LivePortrait (Kling AI)</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Animates still portrait photos with real human video driving signals and micro-expressions.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/TMElyralab/MuseTalk" target="_blank" class="font-bold text-white hover:text-pink-400 flex items-center justify-between">
+                                    <span>MuseTalk (Tencent)</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Real-time 30+ fps audio-driven lip sync framework for virtual human avatars.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/Fudan-Generative-AI/hallo" target="_blank" class="font-bold text-white hover:text-pink-400 flex items-center justify-between">
+                                    <span>Hallo & Hallo2</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Hierarchical audio-driven high-definition portrait image animation.</p>
+                            </li>
+                            <li>
+                                <a href="https://github.com/OpenTalker/SadTalker" target="_blank" class="font-bold text-white hover:text-pink-400 flex items-center justify-between">
+                                    <span>SadTalker</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Audio-driven talking head with stylized 3D facial motion coefficients.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 4: Code & Programmatic Video Rendering -->
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-amber-400 text-sm font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-code"></i> Programmatic Video Engines
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/remotion-dev/remotion" target="_blank" class="font-bold text-white hover:text-amber-400 flex items-center justify-between">
+                                    <span>Remotion</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Create MP4 videos programmatically using React, HTML/CSS, and WebGL.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/Zulko/moviepy" target="_blank" class="font-bold text-white hover:text-amber-400 flex items-center justify-between">
+                                    <span>MoviePy</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Python module for script-based video editing, cutting, compositing, and titles.</p>
+                            </li>
+                            <li>
+                                <a href="https://github.com/ManimCommunity/manim" target="_blank" class="font-bold text-white hover:text-amber-400 flex items-center justify-between">
+                                    <span>Manim</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Mathematical animation engine powering 3Blue1Brown's visual explainers.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 5: Free Speech & Audio Engines -->
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-cyan-400 text-sm font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-microphone-lines"></i> Open Speech & Voice Engines
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/rany2/edge-tts" target="_blank" class="font-bold text-white hover:text-cyan-400 flex items-center justify-between">
+                                    <span>Edge-TTS (Integrated Here!)</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">100% Free, zero-API-key neural speech synthesis across 100+ languages including Bengali.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/hexgrad/kokoro" target="_blank" class="font-bold text-white hover:text-cyan-400 flex items-center justify-between">
+                                    <span>Kokoro-82M</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Ultra-lightweight 82M parameter TTS model with natural human cadence.</p>
+                            </li>
+                            <li>
+                                <a href="https://github.com/RVC-Boss/GPT-SoVITS" target="_blank" class="font-bold text-white hover:text-cyan-400 flex items-center justify-between">
+                                    <span>GPT-SoVITS</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">State of the art 5-second few-shot voice cloning and cross-lingual TTS.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 6: ComfyUI Video Ecosystem -->
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-purple-400 text-sm font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-diagram-project"></i> ComfyUI Video Ecosystem
+                        </div>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/kijai/ComfyUI-WanVideoWrapper" target="_blank" class="font-bold text-white hover:text-purple-400 flex items-center justify-between">
+                                    <span>ComfyUI WanVideo Wrapper</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Native node wrapper to run Wan2.1 inside modular ComfyUI workflows.</p>
+                            </li>
+                            <li class="pb-2 border-b border-white/5">
+                                <a href="https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite" target="_blank" class="font-bold text-white hover:text-purple-400 flex items-center justify-between">
+                                    <span>VideoHelperSuite</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Essential nodes for video loading, frame combining, audio synchronization.</p>
+                            </li>
+                            <li>
+                                <a href="https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved" target="_blank" class="font-bold text-white hover:text-purple-400 flex items-center justify-between">
+                                    <span>AnimateDiff-Evolved</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                                <p class="text-slate-400 mt-0.5">Motion modules for Stable Diffusion 1.5/SDXL video animation.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Video Library Gallery -->
+        <div id="tab-gallery" class="hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-6 md:p-8 space-y-6">
+                <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-photo-film text-brand-accent"></i> Rendered HD Video Library
+                    </h2>
+                    <button onclick="loadVideos()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="gallery-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const PRESETS = {
+            "space_bn": {
+                topic: "মহাবিশ্বের সবচেয়ে রহস্যময় কৃষ্ণগহ্বর",
+                lang: "bn",
+                voice: "bn-BD-PradeepNeural",
+                ratio: "9:16",
+                duration: "reel",
+                visual_style: "cinematic",
+                bgm_style: "ambient_cinematic",
+                sub_style: "hormozi_yellow"
+            },
+            "tech_bn": {
+                topic: "২০২৬ সালে কৃত্রিম বুদ্ধিমত্তার ভবিষ্যৎ",
+                lang: "bn",
+                voice: "bn-BD-NabanitaNeural",
+                ratio: "9:16",
+                duration: "long",
+                visual_style: "cyberpunk",
+                bgm_style: "synthwave_cyber",
+                sub_style: "cyberpunk_cyan"
+            },
+            "anime_reel": {
+                topic: "The Hidden Dragon Spirit of Tokyo",
+                lang: "en",
+                voice: "en-US-AvaNeural",
+                ratio: "9:16",
+                duration: "reel",
+                visual_style: "anime",
+                bgm_style: "lofi_chill",
+                sub_style: "neon_green"
+            },
+            "space_en": {
+                topic: "The Most Terrifying Place in the Universe",
+                lang: "en",
+                voice: "en-US-ChristopherNeural",
+                ratio: "9:16",
+                duration: "reel",
+                visual_style: "cinematic",
+                bgm_style: "suspense_mystery",
+                sub_style: "hormozi_yellow"
+            },
+            "history_long": {
+                topic: "The Fall of the Ancient Roman Empire",
+                lang: "en",
+                voice: "en-GB-RyanNeural",
+                ratio: "16:9",
+                duration: "long",
+                visual_style: "documentary",
+                bgm_style: "epic_heroic",
+                sub_style: "clean_white"
+            }
+        };
+
+        let currentVoices = {};
+        let activePollInterval = null;
+
+        async function initApp() {
+            try {
+                const res = await fetch("/api/config");
+                const data = await res.json();
+                currentVoices = data.voices;
+                populateVoices("bn");
+                loadVideos();
+            } catch (err) {
+                console.error("Init error:", err);
+            }
+        }
+
+        function populateVoices(lang) {
+            const select = document.getElementById("select-voice");
+            select.innerHTML = "";
+            for (const [key, item] of Object.entries(currentVoices)) {
+                if (item.lang === lang) {
+                    const opt = document.createElement("option");
+                    opt.value = key;
+                    opt.innerText = item.name;
+                    select.appendChild(opt);
+                }
+            }
+        }
+
+        function onLanguageChange() {
+            const lang = document.getElementById("select-lang").value;
+            populateVoices(lang);
+        }
+
+        function onDurationChange() {
+            const val = document.getElementById("select-duration").value;
+            const badge = document.getElementById("duration-badge");
+            if (val === "long") {
+                badge.innerText = "2-3 min • 18+ Scenes";
+                badge.className = "text-xs text-amber-400 font-mono font-bold";
+            } else if (val === "teaser") {
+                badge.innerText = "15-25 sec • 3-4 Scenes";
+                badge.className = "text-xs text-emerald-400 font-mono";
+            } else {
+                badge.innerText = "30-60 sec • 7-8 Scenes";
+                badge.className = "text-xs text-brand-accent font-mono";
+            }
+        }
+
+        function setPreset(key) {
+            const p = PRESETS[key];
+            if (!p) return;
+            document.getElementById("input-topic").value = p.topic;
+            document.getElementById("select-lang").value = p.lang;
+            populateVoices(p.lang);
+            document.getElementById("select-voice").value = p.voice;
+            document.getElementById("select-ratio").value = p.ratio;
+            if (p.duration) {
+                document.getElementById("select-duration").value = p.duration;
+                onDurationChange();
+            }
+            if (p.visual_style) {
+                document.getElementById("select-visual-style").value = p.visual_style;
+            }
+            if (p.bgm_style) {
+                document.getElementById("select-bgm-style").value = p.bgm_style;
+            }
+            if (p.sub_style) {
+                document.getElementById("select-sub-style").value = p.sub_style;
+            }
+            
+            // If custom script was open, switch back to topic
+            if (!document.getElementById("script-container").classList.contains("hidden")) {
+                toggleCustomScript();
+            }
+        }
+
+        function toggleCustomScript() {
+            const topicCont = document.getElementById("topic-container");
+            const scriptCont = document.getElementById("script-container");
+            const toggleText = document.getElementById("script-toggle-text");
+
+            if (scriptCont.classList.contains("hidden")) {
+                scriptCont.classList.remove("hidden");
+                topicCont.classList.add("hidden");
+                toggleText.innerText = "Use Topic Generator instead";
+            } else {
+                scriptCont.classList.add("hidden");
+                topicCont.classList.remove("hidden");
+                toggleText.innerText = "Write Custom Script instead";
+            }
+        }
+
+        function switchTab(tabId) {
+            const tabs = ['creator', 'catalog', 'gallery'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${t}`).className = "px-4 py-2 rounded-xl text-sm font-semibold transition bg-white/5 text-slate-400 hover:bg-white/10";
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabId}`).className = "px-4 py-2 rounded-xl text-sm font-semibold transition bg-brand-600 text-white shadow-md";
+
+            if (tabId === 'gallery') {
+                loadVideos();
+            }
+        }
+
+        async function generateVideo() {
+            const btn = document.getElementById("btn-generate");
+            const topic = document.getElementById("input-topic").value;
+            const customScript = document.getElementById("input-custom-script").value;
+            const lang = document.getElementById("select-lang").value;
+            const voice = document.getElementById("select-voice").value;
+            const ratio = document.getElementById("select-ratio").value;
+            const duration = document.getElementById("select-duration").value;
+            const visualStyle = document.getElementById("select-visual-style").value;
+            const bgmStyle = document.getElementById("select-bgm-style").value;
+            const subStyle = document.getElementById("select-sub-style").value;
+            const customImagesDir = document.getElementById("input-custom-images").value.trim();
+            const enableSubs = document.getElementById("chk-subs").checked;
+            const enableBgm = document.getElementById("chk-bgm").checked;
+            const useAi = document.getElementById("chk-ai").checked;
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Initializing Pipeline...</span>`;
+
+            // Switch monitor view
+            document.getElementById("preview-idle").classList.add("hidden");
+            document.getElementById("preview-player-container").classList.add("hidden");
+            document.getElementById("preview-progress").classList.remove("hidden");
+
+            const logEl = document.getElementById("render-log");
+            logEl.innerHTML = `> Starting ${duration.toUpperCase()} production job...\n> Visual Style: ${visualStyle} | BGM: ${bgmStyle}\n> Ratio: ${ratio} | Voice: ${voice}`;
+
+            try {
+                const res = await fetch("/api/generate", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        topic: topic,
+                        custom_script: customScript,
+                        language: lang,
+                        voice: voice,
+                        aspect_ratio: ratio,
+                        target_duration: duration,
+                        visual_style: visualStyle,
+                        bgm_style: bgmStyle,
+                        subtitle_style: subStyle,
+                        enable_subtitles: enableSubs,
+                        enable_bgm: enableBgm,
+                        use_ai_visuals: useAi,
+                        custom_images_dir: customImagesDir || null
+                    })
+                });
+                const data = await res.json();
+                pollStatus(data.job_id);
+            } catch (err) {
+                alert("Failed to start generation: " + err);
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-film"></i> <span>Generate High-Definition Video</span>`;
+            }
+        }
+
+        function pollStatus(jobId) {
+            if (activePollInterval) clearInterval(activePollInterval);
+
+            activePollInterval = setInterval(async () => {
+                try {
+                    const res = await fetch(`/api/status/${jobId}`);
+                    const data = await res.json();
+
+                    // Update Progress circle and text
+                    const percent = data.progress || 0;
+                    document.getElementById("progress-percent").innerText = `${percent}%`;
+                    document.getElementById("progress-circle").setAttribute("stroke-dasharray", `${percent}, 100`);
+                    document.getElementById("progress-message").innerText = data.message || "Rendering...";
+
+                    const logEl = document.getElementById("render-log");
+                    logEl.innerHTML += `\n> [${percent}%] ${data.message}`;
+                    logEl.scrollTop = logEl.scrollHeight;
+
+                    if (data.status === "completed") {
+                        clearInterval(activePollInterval);
+                        onRenderComplete(data.result);
+                    } else if (data.status === "failed") {
+                        clearInterval(activePollInterval);
+                        alert("Rendering error: " + (data.error || "Unknown error"));
+                        resetToIdle();
+                    }
+                } catch (err) {
+                    console.error("Status poll error:", err);
+                }
+            }, 1200);
+        }
+
+        function onRenderComplete(result) {
+            const btn = document.getElementById("btn-generate");
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-film"></i> <span>Generate Another Video</span>`;
+
+            document.getElementById("preview-progress").classList.add("hidden");
+            document.getElementById("preview-player-container").classList.remove("hidden");
+
+            const player = document.getElementById("video-player");
+            const downloadBtn = document.getElementById("btn-download");
+            const metaBadge = document.getElementById("video-meta-badge");
+
+            const videoUrl = `/outputs/${result.video_name}`;
+            player.src = videoUrl;
+            player.load();
+            player.play().catch(e => console.log("Autoplay prevented:", e));
+
+            downloadBtn.href = videoUrl;
+            downloadBtn.download = result.video_name;
+            metaBadge.innerText = `${result.resolution} • ${result.duration}s • ${result.num_scenes} Scenes`;
+
+            loadVideos();
+        }
+
+        function resetToIdle() {
+            const btn = document.getElementById("btn-generate");
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-film"></i> <span>Generate High-Definition Video</span>`;
+            document.getElementById("preview-progress").classList.add("hidden");
+            document.getElementById("preview-idle").classList.remove("hidden");
+        }
+
+        async function loadVideos() {
+            try {
+                const res = await fetch("/api/videos");
+                const videos = await res.json();
+                document.getElementById("video-count").innerText = videos.length;
+
+                const gallery = document.getElementById("gallery-container");
+                if (videos.length === 0) {
+                    gallery.innerHTML = `<div class="col-span-3 text-center py-12 text-slate-500 text-sm">No rendered videos yet. Create your first HD video above!</div>`;
+                    return;
+                }
+
+                gallery.innerHTML = videos.map(v => `
+                    <div class="bg-black/40 border border-white/10 rounded-2xl overflow-hidden flex flex-col p-4 space-y-3">
+                        <video src="${v.url}" controls class="w-full h-48 object-cover rounded-xl bg-black"></video>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-mono text-slate-400 truncate max-w-[180px]">${v.filename}</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300 font-mono">${v.size_mb} MB</span>
+                        </div>
+                        <a href="${v.url}" download class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-center text-xs text-brand-accent font-semibold transition border border-white/5">
+                            <i class="fa-solid fa-download mr-1"></i> Download MP4
+                        </a>
+                    </div>
+                `).join("");
+            } catch (err) {
+                console.error("Failed loading videos:", err);
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>

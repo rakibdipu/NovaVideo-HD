@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Caches & logs
+.cache/
+*.log
+
+# Generated media outputs & temporary test artifacts
+outputs/
+concat_list.txt
+test.mp3
+test_bgm.mp3
+test_sub.ass
+test_input.jpg
+test_*.mp4
+
+# Environment & OS
+.env
+.env.local
+.DS_Store
+Thumbs.db
