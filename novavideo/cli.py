@@ -62,7 +62,7 @@ def main():
 
     if not topic and not custom_script:
         if args.lang == "bn":
-            topic = "মহাবিশ্বের সবচেয়ে রহস্যময় কৃষ্ণগহ্বর"
+            topic = "The Most Mysterious Black Holes in the Universe"
         else:
             topic = "The Most Terrifying Place in the Universe"
 

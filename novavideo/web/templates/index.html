@@ -97,19 +97,19 @@
 
                 <!-- Quick Presets -->
                 <div class="space-y-2">
-                    <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Quick Presets (এক ক্লিকে প্রিসেট):</label>
+                    <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Quick Presets:</label>
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="setPreset('space_bn')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition flex items-center gap-1.5">
-                            🌌 45s বাংলা মহাকাশ রিল (Cinematic)
+                            🌌 45s Space Reel (Cinematic)
                         </button>
                         <button type="button" onclick="setPreset('tech_bn')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-brand-500/30 text-brand-accent transition flex items-center gap-1.5">
-                            🤖 2-3 মিনিট বাংলা এআই ডকুমেন্টারি (Cyberpunk Long)
+                            🤖 2-3 min AI Documentary (Cyberpunk Long)
                         </button>
                         <button type="button" onclick="setPreset('anime_reel')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-pink-500/30 text-pink-300 transition flex items-center gap-1.5">
                             🌸 45s Anime Aesthetic (Anime Style)
                         </button>
                         <button type="button" onclick="setPreset('history_long')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-amber-500/30 text-amber-300 transition flex items-center gap-1.5">
-                            📜 2-3 মিনিট রোমান ইতিহাস (Docu Long)
+                            📜 2-3 min Roman History (Docu Long)
                         </button>
                         <button type="button" onclick="setPreset('space_en')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition flex items-center gap-1.5">
                             🚀 45s Cosmic Monster (EN)
@@ -127,7 +127,7 @@
                     </label>
                     <div id="topic-container">
                         <div class="relative">
-                            <input type="text" id="input-topic" value="মহাবিশ্বের সবচেয়ে রহস্যময় কৃষ্ণগহ্বর" placeholder="e.g. ডিপ স্পেস ব্ল্যাকহোল অথবা ভবিষ্যৎ এআই প্রযুক্তি..." class="w-full px-4 py-3.5 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm">
+                            <input type="text" id="input-topic" value="The Most Mysterious Black Holes in the Universe" placeholder="e.g. Deep space black holes or the future of AI..." class="w-full px-4 py-3.5 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm">
                             <div class="absolute right-3 top-3 text-slate-500">
                                 <i class="fa-solid fa-lightbulb"></i>
                             </div>
@@ -135,7 +135,7 @@
                     </div>
                     <!-- Custom Script Area (Hidden by default) -->
                     <div id="script-container" class="hidden">
-                        <textarea id="input-custom-script" rows="4" placeholder="আপনার নিজের স্ক্রিপ্ট এখানে লাইন বাই লাইন পেস্ট করুন..." class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 text-sm"></textarea>
+                        <textarea id="input-custom-script" rows="4" placeholder="Paste your custom script here, line by line..." class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 text-sm"></textarea>
                     </div>
                 </div>
 
@@ -145,7 +145,7 @@
                     <!-- Duration Mode -->
                     <div class="space-y-1.5 md:col-span-2">
                         <label class="text-xs font-semibold text-slate-300 flex justify-between">
-                            <span>Video Format & Duration (ভিডিও দৈর্ঘ্য):</span>
+                            <span>Video Format & Duration:</span>
                             <span class="text-xs text-brand-accent font-mono" id="duration-badge">30-60 sec • 7-8 Scenes</span>
                         </label>
                         <select id="select-duration" onchange="onDurationChange()" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-brand-500/40 text-sm text-white font-medium focus:outline-none focus:border-brand-500">
@@ -157,7 +157,7 @@
 
                     <!-- Visual Style (10 Styles) -->
                     <div class="space-y-1.5">
-                        <label class="text-xs font-semibold text-slate-300">Visual Art Style (ভিজ্যুয়াল স্টাইল):</label>
+                        <label class="text-xs font-semibold text-slate-300">Visual Art Style:</label>
                         <select id="select-visual-style" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
                             <option value="cinematic" selected>🎬 Cinematic 8K Realism</option>
                             <option value="anime">🌸 Anime & Manga (Shinkai / Ghibli)</option>
@@ -174,7 +174,7 @@
 
                     <!-- BGM Soundtrack Mood (6 Styles) -->
                     <div class="space-y-1.5">
-                        <label class="text-xs font-semibold text-slate-300">BGM Soundtrack Mood (ব্যাকগ্রাউন্ড মিউজিক):</label>
+                        <label class="text-xs font-semibold text-slate-300">BGM Soundtrack Mood:</label>
                         <select id="select-bgm-style" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
                             <option value="ambient_cinematic" selected>🌌 Ambient Cinematic Pad</option>
                             <option value="synthwave_cyber">⚡ Cyber Synthwave Electro</option>
@@ -187,16 +187,16 @@
 
                     <!-- Language -->
                     <div class="space-y-1.5">
-                        <label class="text-xs font-semibold text-slate-300">Language (ভাষা):</label>
+                        <label class="text-xs font-semibold text-slate-300">Language:</label>
                         <select id="select-lang" onchange="onLanguageChange()" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
-                            <option value="bn" selected>🇧🇩 বাংলা (Bengali)</option>
+                            <option value="bn" selected>🇧🇩 Bengali</option>
                             <option value="en">🇺🇸 English (US/UK)</option>
                         </select>
                     </div>
 
                     <!-- Voice -->
                     <div class="space-y-1.5">
-                        <label class="text-xs font-semibold text-slate-300">Neural Voice (ভয়েস ওভার):</label>
+                        <label class="text-xs font-semibold text-slate-300">Neural Voice:</label>
                         <select id="select-voice" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
                             <!-- Populated dynamically via JS -->
                         </select>
@@ -214,7 +214,7 @@
 
                     <!-- Subtitle Style (7 Styles) -->
                     <div class="space-y-1.5">
-                        <label class="text-xs font-semibold text-slate-300">Subtitle Style (ক্যাপশন টাইপোগ্রাফি):</label>
+                        <label class="text-xs font-semibold text-slate-300">Subtitle Style:</label>
                         <select id="select-sub-style" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
                             <option value="hormozi_yellow" selected>✨ Alex Hormozi Viral Gold</option>
                             <option value="cyberpunk_cyan">⚡ Cyberpunk Neon Cyan</option>
@@ -229,7 +229,7 @@
                     <!-- Custom Images Folder (Optional) -->
                     <div class="space-y-1.5 md:col-span-2">
                         <label class="text-xs font-semibold text-slate-300 flex justify-between">
-                            <span>Use Custom Images Folder (ঐচ্ছিক নিজের ছবি):</span>
+                            <span>Use Custom Images Folder (Optional):</span>
                             <span class="text-xs text-slate-500">Leave blank for Auto AI + Web Stock</span>
                         </label>
                         <input type="text" id="input-custom-images" placeholder="e.g. /home/dipu/PROJECT/Github/NovaVideo-HD/assets/images" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-500 placeholder-slate-600 font-mono text-xs">
@@ -545,7 +545,7 @@
     <script>
         const PRESETS = {
             "space_bn": {
-                topic: "মহাবিশ্বের সবচেয়ে রহস্যময় কৃষ্ণগহ্বর",
+                topic: "The Most Mysterious Black Holes in the Universe",
                 lang: "bn",
                 voice: "bn-BD-PradeepNeural",
                 ratio: "9:16",
@@ -555,7 +555,7 @@
                 sub_style: "hormozi_yellow"
             },
             "tech_bn": {
-                topic: "২০২৬ সালে কৃত্রিম বুদ্ধিমত্তার ভবিষ্যৎ",
+                topic: "The Future of Artificial Intelligence in 2026",
                 lang: "bn",
                 voice: "bn-BD-NabanitaNeural",
                 ratio: "9:16",
